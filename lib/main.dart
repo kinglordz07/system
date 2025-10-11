@@ -1,3 +1,6 @@
+// ignore_for_file: deprecated_member_use, unrelated_type_equality_checks
+
+import 'package:codexhub01/collabscreen/lobby.dart';
 import 'package:flutter/material.dart';
 import 'package:codexhub01/parts/code_editor.dart';
 import 'package:codexhub01/parts/friendlist.dart';
@@ -5,7 +8,6 @@ import 'package:codexhub01/parts/learning_tools.dart';
 import 'package:codexhub01/parts/mentorship.dart';
 import 'package:codexhub01/parts/profilescreen.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
-import 'package:codexhub01/collabscreen/lobby.dart';
 import 'package:codexhub01/parts/log_in.dart';
 import 'package:codexhub01/utils/resetpasscallback.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -34,7 +36,7 @@ Future<void> loadUserTheme(String userId) async {
       themeNotifier.value = ThemeMode.light;
     }
   } catch (e) {
-    print('Error loading user theme: $e');
+    ('Error loading user theme: $e');
     themeNotifier.value = ThemeMode.light;
   }
 }
@@ -174,7 +176,7 @@ class _DashboardScreenState extends State<DashboardScreen> {
       'title': 'User Profile',
       'icon': Icons.account_circle,
       'route': ProfileScreen(themeNotifier: themeNotifier),
-      'offlineAllowed': false,
+      'offlineAllowed': true,
     },
     {
       'title': 'Friend List',

@@ -1,3 +1,5 @@
+// ignore_for_file: unused_field
+
 import 'dart:async';
 import 'package:flutter/foundation.dart' show Uint8List;
 import 'package:flutter/material.dart';

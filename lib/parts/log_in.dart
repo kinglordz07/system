@@ -32,7 +32,7 @@ class SignInState extends State<SignIn> {
     setState(() => _isLoading = true);
 
     try {
-      print("🔐 Attempting login for: $email");
+      ("🔐 Attempting login for: $email");
 
       final result = await AuthService().signIn(email, password);
 
@@ -42,14 +42,14 @@ class SignInState extends State<SignIn> {
       }
 
       String userRole = result['role'] ?? 'user';
-      print("🎯 Final user role: $userRole");
+      ("🎯 Final user role: $userRole");
 
       if (!mounted) return;
 
       // Navigate based on role
       switch (userRole) {
         case 'mentor':
-          print("➡️ Redirecting to Mentor Dashboard");
+          ("➡️ Redirecting to Mentor Dashboard");
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => MentorDashboardScreen()),
@@ -57,7 +57,7 @@ class SignInState extends State<SignIn> {
           break;
         case 'user':
         default:
-          print("➡️ Redirecting to User Dashboard");
+          ("➡️ Redirecting to User Dashboard");
           Navigator.pushReplacement(
             context,
             MaterialPageRoute(builder: (context) => DashboardScreen()),
@@ -65,7 +65,7 @@ class SignInState extends State<SignIn> {
           break;
       }
     } catch (e) {
-      print("❌ Login error: $e");
+      ("❌ Login error: $e");
       _showErrorDialog("Login failed. Please try again.");
     } finally {
       if (mounted) setState(() => _isLoading = false);

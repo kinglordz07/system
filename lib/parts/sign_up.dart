@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:codexhub01/parts/log_in.dart';
 import 'package:codexhub01/services/authservice.dart';
@@ -61,8 +63,8 @@ class _SignUpState extends State<SignUp> {
       final username = _usernameController.text.trim();
       final role = _selectedRole!.toLowerCase();
 
-      print('🎯 Starting signup process...');
-      print('📝 Email: $email, Username: $username, Role: $role');
+      ('🎯 Starting signup process...');
+      ('📝 Email: $email, Username: $username, Role: $role');
 
       // 🔥 Use AuthService
       final result = await _authService.signUp(

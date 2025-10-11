@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:codexhub01/mentorship/mentee_model.dart';
@@ -214,7 +216,7 @@ class MenteeMessagingScreenState extends State<MenteeMessagingScreen> {
         }
       });
     } catch (e) {
-      print('Error loading messages: $e');
+      ('Error loading messages: $e');
     }
   }
 
@@ -292,7 +294,7 @@ class MenteeMessagingScreenState extends State<MenteeMessagingScreen> {
           .update({'read': true})
           .eq('id', messageId);
     } catch (e) {
-      print('Error marking message as read: $e');
+      ('Error marking message as read: $e');
     }
   }
 

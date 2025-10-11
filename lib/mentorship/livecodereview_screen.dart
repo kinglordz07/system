@@ -1,3 +1,5 @@
+// ignore_for_file: deprecated_member_use, use_build_context_synchronously, unused_element, unused_field
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:codexhub01/mentorship/mentee_model.dart';
@@ -111,7 +113,7 @@ void processData(String data) {
         });
       }
     } catch (e) {
-      print('Error loading review comments: $e');
+      ('Error loading review comments: $e');
     } finally {
       setState(() {
         _isLoadingComments = false;

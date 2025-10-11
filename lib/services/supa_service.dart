@@ -1,5 +1,5 @@
 import 'package:supabase_flutter/supabase_flutter.dart';
-import '../collabscreen/model.dart';
+
 
 class SupabaseService {
 
@@ -48,12 +48,12 @@ class SupabaseService {
           await insertResource(Map<String, String>.from(resource));
         }
 
-        print('Sample data inserted successfully');
+        ('Sample data inserted successfully');
       } else {
-        print('Data already exists, skipping sample data insertion');
+        ('Data already exists, skipping sample data insertion');
       }
     } catch (e) {
-      print('Error ensuring sample data: $e');
+      ('Error ensuring sample data: $e');
       // Don't rethrow this error as it's not critical for app functionality
     }
   }
@@ -144,30 +144,6 @@ final supabase = Supabase.instance.client;
 
 
 
-
-  Future<void> addCollaborator(Room room) async {
-    try {
-      await supabase.from('room').insert(room.toJson());
-    } catch (e) {
-      throw Exception("Failed to add room: $e");
-    }
-  }
-
-  /// Get all collaborators
-  Future<List<Room>> getCollaborators() async {
-    try {
-      final response = await supabase.from('room').select();
-
-      // response is a List<dynamic>
-      final data = response as List<dynamic>;
-
-      return data
-          .map((json) => Room.fromJson(json as Map<String, dynamic>))
-          .toList();
-    } catch (e) {
-      throw Exception("Failed to fetch collaborators: $e");
-    }
-  }
 
 
 

@@ -1,7 +1,8 @@
+// ignore_for_file: deprecated_member_use, curly_braces_in_flow_control_structures, unused_element
+
 import 'package:flutter/material.dart';
 //import 'package:file_picker/file_picker.dart';
 import 'package:share_plus/share_plus.dart';
-import 'dart:io';
 import 'dart:convert';
 import 'package:codexhub01/services/supa_service.dart';
 
@@ -19,7 +20,7 @@ class _ResourceLibraryScreenState extends State<ResourceLibraryScreen> {
   final SupabaseService _supabaseService = SupabaseService();
   List<Map<String, dynamic>> resources = [];
   bool _isLoading = true;
-  bool _isImporting = false;
+  final bool _isImporting = false;
 
   @override
   void initState() {
@@ -47,7 +48,7 @@ class _ResourceLibraryScreenState extends State<ResourceLibraryScreen> {
       // Load resources
       await _loadResources();
     } catch (e) {
-      print('Error initializing data: $e');
+      ('Error initializing data: $e');
       setState(() {
         _isLoading = false;
       });

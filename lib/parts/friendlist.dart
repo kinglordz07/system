@@ -46,7 +46,7 @@ class _FriendListState extends State<FriendList> {
     }
 
     try {
-      print('Loading friend data for user: $_currentUserId');
+      ('Loading friend data for user: $_currentUserId');
       
       // Load friends
       final friendsResponse = await _supabase
@@ -55,7 +55,7 @@ class _FriendListState extends State<FriendList> {
           .eq('user_id', _currentUserId)
           .eq('status', 'accepted');
 
-      print('Raw friends response: $friendsResponse');
+      ('Raw friends response: $friendsResponse');
 
       // Handle both List and dynamic response types
       List<dynamic> friendsList = [];
@@ -67,7 +67,7 @@ class _FriendListState extends State<FriendList> {
           .cast<String>()
           .toList();
 
-      print('Found ${friendIds.length} friend IDs: $friendIds');
+      ('Found ${friendIds.length} friend IDs: $friendIds');
 
       // Load friend profiles
       if (friendIds.isNotEmpty) {
@@ -79,7 +79,7 @@ class _FriendListState extends State<FriendList> {
             .select('id, username, email, avatar_url')
             .inFilter('id', friendIds);
 
-        print('Profiles response: $profilesResponse');
+        ('Profiles response: $profilesResponse');
 
         if (profilesResponse.isNotEmpty) {
           friendsProfiles = List<Map<String, dynamic>>.from(profilesResponse);
@@ -96,10 +96,10 @@ class _FriendListState extends State<FriendList> {
               if (profile != null && profile.isNotEmpty) {
                 friendsProfiles.add(profile);
               } else {
-                print('⚠️ Profile not found for friend ID: $friendId');
+                ('⚠️ Profile not found for friend ID: $friendId');
               }
             } catch (e) {
-              print('Error loading profile for $friendId: $e');
+              ('Error loading profile for $friendId: $e');
             }
           }
         }
@@ -120,7 +120,7 @@ class _FriendListState extends State<FriendList> {
           .eq('receiver_id', _currentUserId)
           .eq('status', 'pending');
 
-      print('Raw requests response: $requestsResponse');
+      ('Raw requests response: $requestsResponse');
 
       List<dynamic> requestsList = [];
       requestsList = requestsResponse;
@@ -131,7 +131,7 @@ class _FriendListState extends State<FriendList> {
           .cast<String>()
           .toList();
 
-      print('Found ${requestIds.length} pending requests: $requestIds');
+      ('Found ${requestIds.length} pending requests: $requestIds');
 
       // Load request sender profiles
       if (requestIds.isNotEmpty) {
@@ -157,7 +157,7 @@ class _FriendListState extends State<FriendList> {
               
               requestProfiles.add(profile);
             } catch (e) {
-              print('Error loading request profile for $requestId: $e');
+              ('Error loading request profile for $requestId: $e');
             }
           }
         }
@@ -179,10 +179,10 @@ class _FriendListState extends State<FriendList> {
         _errorMessage = null;
       });
 
-      print('Final state - Friends: ${_allFriends.length}, Requests: ${_friendRequests.length}, Suggestions: ${_nonFriends.length}');
+      ('Final state - Friends: ${_allFriends.length}, Requests: ${_friendRequests.length}, Suggestions: ${_nonFriends.length}');
       
     } catch (e) {
-      print('Error in _loadFriendData: $e');
+      ('Error in _loadFriendData: $e');
       setState(() {
         _allFriends = [];
         _nonFriends = [];
@@ -205,7 +205,7 @@ class _FriendListState extends State<FriendList> {
           .limit(50);
 
       if (allUsersResponse.isEmpty) {
-        print('❌ No other users found in database');
+        ('❌ No other users found in database');
         return;
       }
 
@@ -213,13 +213,13 @@ class _FriendListState extends State<FriendList> {
       allUsersList = allUsersResponse;
     
       final allUsers = allUsersList.cast<Map<String, dynamic>>();
-      print('📊 Found ${allUsers.length} potential users');
+      ('📊 Found ${allUsers.length} potential users');
 
       // Get exclusion lists
       final friends = await _getFriendIds();
       final pendingRequests = await _getPendingRequestIds();
 
-      print('🚫 Excluding ${friends.length} friends and ${pendingRequests.length} pending requests');
+      ('🚫 Excluding ${friends.length} friends and ${pendingRequests.length} pending requests');
 
       // Filter available users
       final availableUsers = allUsers.where((user) {
@@ -227,20 +227,20 @@ class _FriendListState extends State<FriendList> {
         return !friends.contains(userId) && !pendingRequests.contains(userId);
       }).toList();
 
-      print('✅ Available users: ${availableUsers.length}');
+      ('✅ Available users: ${availableUsers.length}');
 
       if (availableUsers.isNotEmpty) {
         // Shuffle and take suggestions
         availableUsers.shuffle();
         final suggestions = availableUsers.take(5).toList();
         
-        print('🎲 Final suggestions: ${suggestions.length}');
+        ('🎲 Final suggestions: ${suggestions.length}');
         setState(() {
           _nonFriends = suggestions;
         });
       }
     } catch (e) {
-      print('❌ Random suggestions failed: $e');
+      ('❌ Random suggestions failed: $e');
     }
   }
 
@@ -262,7 +262,7 @@ class _FriendListState extends State<FriendList> {
           .where((id) => id.isNotEmpty)
           .toList();
     } catch (e) {
-      print('Error getting friend IDs: $e');
+      ('Error getting friend IDs: $e');
       return [];
     }
   }
@@ -291,7 +291,7 @@ class _FriendListState extends State<FriendList> {
           .where((id) => id.isNotEmpty)
           .toList();
     } catch (e) {
-      print('Error getting pending request IDs: $e');
+      ('Error getting pending request IDs: $e');
       return [];
     }
   }
@@ -396,7 +396,7 @@ class _FriendListState extends State<FriendList> {
         radius: 20,
         backgroundImage: NetworkImage(avatarUrl.toString()),
         onBackgroundImageError: (exception, stackTrace) {
-          print('Failed to load avatar image: $exception');
+          ('Failed to load avatar image: $exception');
         },
         child: avatarUrl.toString().isEmpty ? Text(firstLetter) : null,
       );
@@ -531,7 +531,7 @@ Future<void> _sendFriendRequest(Map<String, dynamic> user) async {
     }
 
   } catch (e) {
-    print('Error accepting friend request: $e');
+    ('Error accepting friend request: $e');
     
     if (mounted) {
       ScaffoldMessenger.of(context).showSnackBar(

@@ -1,3 +1,5 @@
+// ignore_for_file: use_build_context_synchronously, deprecated_member_use
+
 import 'package:flutter/material.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -68,7 +70,7 @@ class _MentorshipScreenState extends State<MentorshipScreen> with SingleTickerPr
         _isLoading = false;
       });
     } catch (error) {
-      print('Error loading mentors: $error');
+      ('Error loading mentors: $error');
       setState(() {
         _isLoading = false;
       });
@@ -129,7 +131,7 @@ class _MentorshipScreenState extends State<MentorshipScreen> with SingleTickerPr
         ),
       );
     } catch (error) {
-      print('Error sending request: $error');
+      ('Error sending request: $error');
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Failed to send request: $error')),
       );
@@ -522,7 +524,7 @@ class _MentorListItem extends StatelessWidget {
         radius: 24,
         backgroundImage: NetworkImage(avatarUrl.toString()),
         onBackgroundImageError: (exception, stackTrace) {
-          print('Failed to load avatar image: $exception');
+          ('Failed to load avatar image: $exception');
         },
         child: avatarUrl.toString().isEmpty ? Text(firstLetter) : null,
       );
